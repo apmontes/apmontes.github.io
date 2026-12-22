@@ -1,0 +1,271 @@
+/* Colours and type shared with Kibitzer's page. */
+@font-face {
+  font-family: "Alfa Slab One";
+  src: url("fonts/alfa-slab-one.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --page: #0b0c0e;
+  --text: #f4f1ea;
+  --soft: #d5d1c7;
+  --muted: #a5a39d;
+  --coat: #d9ac66;
+  --line: rgb(255 255 255 / 14%);
+  --edge: clamp(1.1rem, 3.2vw, 3rem);
+  --poster: "Alfa Slab One", Rockwell, "Roboto Slab", serif;
+
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 0 var(--edge) 5rem;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--coat);
+  outline-offset: 4px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.brand {
+  font: 400 1.6rem / 1.5 var(--poster);
+  color: var(--coat);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+nav a {
+  padding: 0.6rem 0;
+}
+
+nav a:hover,
+.projects h3 a:hover,
+.links a:not(.action):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+h1 {
+  margin: clamp(2.5rem, 9vh, 6rem) 0 clamp(1.5rem, 4vh, 2.5rem);
+  font: 400 min(11.8vw, 10.6rem) / 1 var(--poster);
+  letter-spacing: -0.015em;
+}
+
+/* Everything under the name hangs from the same column. */
+.bio,
+section,
+footer {
+  --aside: 32%;
+}
+
+.bio {
+  margin-left: var(--aside);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.bio p {
+  max-width: 34rem;
+  text-wrap: balance;
+}
+
+.bio .why {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+section,
+footer {
+  display: grid;
+  grid-template-columns: var(--aside) minmax(0, 1fr);
+  margin-top: clamp(3.5rem, 9vh, 5.5rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+footer nav {
+  margin-top: -0.35rem;
+  font-size: 1.12rem;
+}
+
+h2 {
+  font: 400 1.6rem / 1.2 var(--poster);
+}
+
+h3 {
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.jobs {
+  display: grid;
+  gap: 2.2rem;
+}
+
+.projects {
+  display: grid;
+  gap: 3rem;
+}
+
+.projects li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: 1.2rem;
+}
+
+.projects li > * {
+  grid-column: 2;
+}
+
+.projects li > img {
+  grid-area: 1 / 1 / 3;
+}
+
+.projects h3 {
+  font: 400 clamp(2rem, 3.6vw, 3rem) / 1.1 var(--poster);
+  color: var(--coat);
+}
+
+.projects p {
+  margin-top: 0.4rem;
+  font-size: 1.12rem;
+  color: var(--soft);
+}
+
+.projects .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+  align-items: center;
+  margin-top: 1.1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.action {
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  background: var(--coat);
+  font-weight: 650;
+  color: #16120a;
+}
+
+.action:hover {
+  background: #e6bf80;
+}
+
+.jobs li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  column-gap: 1.2rem;
+}
+
+.jobs li > * {
+  grid-column: 2;
+}
+
+.jobs img {
+  grid-area: 1 / 1 / 4;
+  box-sizing: border-box;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.jobs h3 a {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 35%);
+  text-underline-offset: 0.25em;
+}
+
+.jobs h3 a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.jobs p {
+  max-width: 36rem;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.jobs .role {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* The dates stay together when the line breaks. */
+.role span {
+  display: inline-block;
+}
+
+@media (max-width: 44rem) {
+  h1 {
+    font-size: 22vw;
+  }
+
+  .bio {
+    margin-left: 0;
+  }
+
+  nav {
+    column-gap: 1.1rem;
+  }
+
+  footer nav {
+    flex-direction: column;
+  }
+
+  section,
+  footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+}
