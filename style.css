@@ -172,6 +172,7 @@ h3 {
 }
 
 .projects p {
+  max-width: 40rem;
   margin-top: 0.4rem;
   font-size: 1.12rem;
   color: var(--soft);
